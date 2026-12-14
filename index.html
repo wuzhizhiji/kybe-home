@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>津门漫游 · 天津地铁与公交出行攻略导航（kybe.shop）</title>
+  <meta name="description" content="kybe.shop 天津出行攻略双站总导航：津门轨交漫游（metro.kybe.shop · 9条地铁线路/57站）与津门巴士漫游（bus.kybe.shop · 11条王牌公交/63站），一站查遍津味美食与直达游玩指南。" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="津门漫游 · 天津地铁与公交出行攻略导航" />
+  <meta property="og:description" content="一站直达：天津地铁沿线攻略（metro.kybe.shop）与天津公交沿线攻略（bus.kybe.shop），支持手机与微信直开。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230f5bd8%22%2F%3E%3Cpath%20d%3D%22M18%2022h28M18%2034h28M22%2016l-4%206%204%206M42%2036l4%206-4%206%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("kybe_home_theme_v1");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f7fb;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #dce3ec;
+      --card-border: #e5eaf2;
+      --foreground: #141a24;
+      --muted-foreground: #586475;
+      --primary: #0f5bd8;
+      --primary-foreground: #ffffff;
+      --secondary: #eaf1fd;
+      --secondary-foreground: #12408f;
+      --bus-accent: #e11d74;
+      --bus-accent-bg: #fdf2f8;
+      --bus-accent-fg: #9d174d;
+      --success: #15803d;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0d1117;
+      --card: #161b22;
+      --content: #1e2530;
+      --border: #2c3545;
+      --card-border: #252d3b;
+      --foreground: #edf2f7;
+      --muted-foreground: #9aa7b8;
+      --primary: #4c8dff;
+      --primary-foreground: #071326;
+      --secondary: #223047;
+      --secondary-foreground: #dbeafe;
+      --bus-accent: #f43f8e;
+      --bus-accent-bg: #3b172c;
+      --bus-accent-fg: #fbcfe8;
+      --success: #16a34a;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border: 0 solid var(--border);
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      font-size: 100%;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    svg { display: block; }
+
+    .container {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: 1rem 0.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .header-card {
+      padding: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.75rem;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-top: 0.125rem;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: var(--content);
+      border: 1px solid var(--border);
+      transition: opacity 0.15s ease;
+    }
+    .theme-btn:hover { opacity: 0.88; }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .portal-card {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .portal-card:hover {
+      border-color: var(--primary);
+    }
+
+    .portal-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .portal-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .portal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .pill-metro {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .pill-bus {
+      background-color: var(--bus-accent-bg);
+      color: var(--bus-accent-fg);
+    }
+
+    .domain-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .portal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .portal-desc {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.5rem;
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+      color: var(--foreground);
+    }
+
+    .highlight-box {
+      padding: 0.875rem;
+      border-radius: 0.75rem;
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+    }
+
+    .highlight-box strong {
+      color: var(--foreground);
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+    .cta-btn:hover { opacity: 0.92; }
+
+    .cta-metro {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .cta-bus {
+      background-color: var(--bus-accent);
+      color: #ffffff;
+    }
+
+    .tips-section {
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tips-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .tip-item {
+      padding: 0.875rem;
+      border-radius: 0.75rem;
+      background-color: var(--content);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .tip-head {
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .tip-body {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      line-height: 1.6;
+    }
+
+    .footer-card {
+      padding: 0.875rem 1rem;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (min-width: 640px) {
+      .container { padding: 1.5rem 1.5rem 2.5rem; }
+      .header-card { padding: 1.25rem 1.5rem; }
+      .brand-title { font-size: 1.25rem; }
+      .portal-card { padding: 1.5rem; }
+      .tips-section { padding: 1.25rem 1.5rem; }
+    }
+
+    @media (min-width: 768px) {
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tips-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card header-card">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L19 7v10l-7 5-7-5V7l7-5z" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">津门漫游 · 天津出行攻略导航</h1>
+          <p class="brand-sub">kybe.shop · 地铁 + 公交双攻略一站直达 · 零外链移动端随时打开</p>
+        </div>
+      </div>
+
+      <button id="themeToggleBtn" type="button" class="theme-btn" aria-label="切换主题模式">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">深色/浅色</span>
+      </button>
+    </header>
+
+    <main class="portal-grid">
+      <!-- Metro Guide Portal Card -->
+      <article class="card portal-card">
+        <div class="portal-top">
+          <div class="portal-badge-row">
+            <span class="portal-pill pill-metro">🚇 轨道交通攻略</span>
+            <span class="domain-tag">metro.kybe.shop</span>
+          </div>
+          <div>
+            <h2 class="portal-title">津门轨交漫游 · 天津地铁沿线攻略</h2>
+            <p class="portal-desc">覆盖跨区高效出行主干网络，含最新贯通的 8 号线无人驾驶线路与滨海 9 号线，一查即走不绕路。</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">9 条核心线路</span>
+            <span class="tag">57 精选站点</span>
+            <span class="tag">含 2026.11 新通 8 号线</span>
+            <span class="tag">5 套串联路线</span>
+          </div>
+          <div class="highlight-box">
+            <strong>代表亮点站：</strong>西北角 / 洪湖里清真早点、2号线直达机场、8号线直插五大道（成都道/马场道）、意风区建国道、津湾广场海河夜景、文化中心免费馆群、9号线赴塘沽吃海鲜。
+          </div>
+        </div>
+        <a href="https://metro.kybe.shop/" class="cta-btn cta-metro">
+          <span>进入天津地铁攻略</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <!-- Bus Guide Portal Card -->
+      <article class="card portal-card">
+        <div class="portal-top">
+          <div class="portal-badge-row">
+            <span class="portal-pill pill-bus">🚌 地面巴士攻略</span>
+            <span class="domain-tag">bus.kybe.shop</span>
+          </div>
+          <div>
+            <h2 class="portal-title">津门巴士漫游 · 天津公交沿线攻略</h2>
+            <p class="portal-desc">专注「¥2 看风景」与「专补地铁盲区」，下车即到景点大门口，免去最后一公里暴晒步行。</p>
+          </div>
+          <div class="tag-list">
+            <span class="tag">11 条王牌线路</span>
+            <span class="tag">63 精选站点</span>
+            <span class="tag">352 路海河风景线</span>
+            <span class="tag">公交独享直达</span>
+          </div>
+          <div class="highlight-box">
+            <strong>公交独享直达：</strong>大悲院码头（近天津之眼）、东北角（古文化街正门）、西湖村（西湖道排队小吃）、672 路杨柳青古镇石家大院、513 路东疆亲海/金沙滩、国家海洋博物馆与基辅号真航母。
+          </div>
+        </div>
+        <a href="https://bus.kybe.shop/" class="cta-btn cta-bus">
+          <span>进入天津公交攻略</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </main>
+
+    <section class="card tips-section">
+      <h2 class="tips-title">🧭 地铁 vs 公交怎么搭配更舒服？</h2>
+      <div class="tips-grid">
+        <div class="tip-item">
+          <h3 class="tip-head">⚡ 跨区赶车 / 机场 / 早晚高峰 → 选地铁</h3>
+          <p class="tip-body">天津市区上下班早晚高峰桥梁路口易堵车，跨区长距离（如天津站去机场、西北角去文化中心、市区去塘沽市民广场/东海路）先坐地铁最准点。</p>
+        </div>
+        <div class="tip-item">
+          <h3 class="tip-head">🎡 地铁到不了的景区大门 → 选公交</h3>
+          <p class="tip-body">天津之眼（大悲院码头）、古文化街正门（东北角）、西湖道（西湖村）、杨柳青石家大院（672/153路）、东疆看海（513路）、国家海洋博物馆（生态城3号线/游2路）均为公交直达王牌。</p>
+        </div>
+        <div class="tip-item">
+          <h3 class="tip-head">🌆 省腿力 ¥2 环海河看景 → 坐 352 路</h3>
+          <p class="tip-body">2026 年焕新升级的 352 路“海河风景线”全程 ¥2 一票制，配备可旋转临窗观景座与语音导览，津塔出发把海河地标一趟逛全。</p>
+        </div>
+        <div class="tip-item">
+          <h3 class="tip-head">📱 一部手机全城通刷（微信/支付宝）</h3>
+          <p class="tip-body">无需提前买实体卡：地铁搜「天津地铁乘车码」，公交搜「天津公交乘车码」；乘坐 672 路等分段计价公交记得上下车各刷一次码。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="card footer-card">
+      <span>kybe.shop · 天津自由行双攻略导航（两站行程单本地独立保存，互不干扰）</span>
+      <div class="footer-links">
+        <a href="https://metro.kybe.shop/">metro.kybe.shop（地铁）</a>
+        <a href="https://bus.kybe.shop/">bus.kybe.shop（公交）</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var THEME_KEY = "kybe_home_theme_v1";
+      function getPreferredTheme() {
+        try {
+          var saved = localStorage.getItem(THEME_KEY);
+          if (saved === "light" || saved === "dark") return saved;
+        } catch (e) {}
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0d1117" : "#f5f7fb");
+        var iconEl = document.getElementById("themeIcon");
+        if (iconEl) iconEl.textContent = theme === "dark" ? "☀️" : "🌙";
+        var labelEl = document.getElementById("themeLabel");
+        if (labelEl) labelEl.textContent = theme === "dark" ? "切浅色" : "切深色";
+      }
+      applyTheme(getPreferredTheme());
+      var btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          var next = current === "dark" ? "light" : "dark";
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
